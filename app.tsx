@@ -97,7 +97,8 @@ const SCOPE_CSS = `
 .sc-state-warn.sc-card, .sc-state-warn.sc-pill, .sc-state-warn.sc-tank, .sc-state-warn.sc-rail, .sc-panel.sc-state-warn { border-color: var(--sc-accent); }
 .sc-state-critical.sc-card, .sc-state-critical.sc-pill, .sc-state-critical.sc-tank, .sc-state-critical.sc-rail, .sc-panel.sc-state-critical { border-color: var(--sc-error); animation: sc-pulse-border 1.2s steps(1, end) infinite; }
 .sc-panel {
-  position: relative; width: min(340px, calc(100vw - 16px)); max-height: calc(100vh - 92px); overflow-y: auto;
+  position: relative; width: min(340px, calc(100vw - 16px)); max-height: calc(100vh - 92px);
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
   border: 1px solid var(--sc-line); background: linear-gradient(180deg, rgba(255,189,69,.035), transparent 40%), var(--sc-panel);
   padding: 12px 13px; scrollbar-color: var(--sc-line) transparent;
 }
