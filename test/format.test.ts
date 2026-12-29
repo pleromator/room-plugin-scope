@@ -247,6 +247,7 @@ test("formatReport includes the key credit fields", () => {
 
 test("thread restore and archive toasts are the only hidden ones", () => {
   assert.equal(isThreadToastTitle("Restored"), true);
+  assert.equal(isThreadToastTitle("Archiving…"), true);
   assert.equal(isThreadToastTitle("Archived"), true);
   assert.equal(isThreadToastTitle("Credit Scope updated"), false);
 });

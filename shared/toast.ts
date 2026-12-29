@@ -1,5 +1,5 @@
 // Hides Cloudroom's built-in thread Restored/Archived toasts so they don't cover the plugin overlays.
-const HIDDEN_TITLES = new Set(["Restored", "Archived"]);
+const HIDDEN_TITLES = new Set(["Restored", "Archived", "Archiving…", "Restoring…"]);
 const STYLE_ID = "cloudroom-thread-toast-hide";
 const HIDDEN_ATTR = "data-thread-toast-hidden";
 // Cloudroom's toasts use Sonner custom JSX, so the title is this test id rather than [data-title].
@@ -28,23 +28,12 @@ export function hideThreadToasts(): () => void {
 
   scan();
 
-  let frame: number | null = null;
-  const scheduleScan = () => {
-    if (frame !== null) return;
-    const run = () => {
-      frame = null;
-      scan();
-    };
-    if (typeof requestAnimationFrame === "function") frame = requestAnimationFrame(run);
-    else frame = setTimeout(run, 0) as unknown as number;
-  };
-
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       const target = mutation.target;
       const element = target instanceof Element ? target : target.parentElement;
       if (element?.closest("[data-sonner-toaster]")) {
-        scheduleScan();
+        scan();
         return;
       }
       if (mutation.type === "childList") {
@@ -54,7 +43,7 @@ export function hideThreadToasts(): () => void {
             (node.matches("[data-sonner-toast], [data-sonner-toaster]") ||
               node.querySelector("[data-sonner-toast], [data-sonner-toaster]"))
           ) {
-            scheduleScan();
+            scan();
             return;
           }
         }
@@ -66,9 +55,5 @@ export function hideThreadToasts(): () => void {
 
   return () => {
     observer.disconnect();
-    if (frame !== null) {
-      if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame);
-      else clearTimeout(frame);
-    }
   };
 }
