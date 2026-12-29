@@ -93,8 +93,9 @@ const SCOPE_CSS = `
   content: ""; position: absolute; width: 8px; height: 8px; right: -1px; top: -1px;
   border-left: 1px solid var(--sc-ink); border-bottom: 1px solid var(--sc-ink); opacity: .6; pointer-events: none;
 }
-.sc-state-warn.sc-card, .sc-state-warn.sc-rail, .sc-panel.sc-state-warn { border-color: var(--sc-accent); }
-.sc-state-critical.sc-card, .sc-state-critical.sc-rail, .sc-panel.sc-state-critical { border-color: var(--sc-error); animation: sc-pulse-border 1.2s steps(1, end) infinite; }
+.sc-state-extra.sc-card, .sc-state-extra.sc-pill, .sc-state-extra.sc-tank, .sc-state-extra.sc-rail, .sc-panel.sc-state-extra { border-color: var(--sc-accent); }
+.sc-state-warn.sc-card, .sc-state-warn.sc-pill, .sc-state-warn.sc-tank, .sc-state-warn.sc-rail, .sc-panel.sc-state-warn { border-color: var(--sc-accent); }
+.sc-state-critical.sc-card, .sc-state-critical.sc-pill, .sc-state-critical.sc-tank, .sc-state-critical.sc-rail, .sc-panel.sc-state-critical { border-color: var(--sc-error); animation: sc-pulse-border 1.2s steps(1, end) infinite; }
 .sc-panel {
   position: relative; width: min(340px, calc(100vw - 16px)); max-height: calc(100vh - 92px); overflow-y: auto;
   border: 1px solid var(--sc-line); background: linear-gradient(180deg, rgba(255,189,69,.035), transparent 40%), var(--sc-panel);
@@ -103,25 +104,25 @@ const SCOPE_CSS = `
 .sc-panel.sc-panel-tank { width: min(300px, calc(100vw - 16px)); }
 .sc-panel.sc-panel-sentinel { width: min(292px, calc(100vw - 16px)); }
 .sc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.sc-title { font-size: 8px; letter-spacing: .16em; text-transform: uppercase; color: var(--sc-dim); font-weight: 700; }
-.sc-live { display: inline-flex; align-items: center; gap: 5px; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-dim); }
+.sc-title { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--sc-dim); font-weight: 700; }
+.sc-live { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-dim); }
 .sc-led { display: inline-block; width: 6px; height: 6px; flex-shrink: 0; background: currentColor; box-shadow: 0 0 7px currentColor; }
 .sc-led.sc-ok { color: var(--sc-ok); } .sc-led.sc-warn { color: var(--sc-warn); } .sc-led.sc-critical { color: var(--sc-error); } .sc-led.sc-unknown { color: var(--sc-dim); }
 .sc-pulse { animation: sc-pulse 1.4s steps(1, end) infinite; }
 .sc-blink { animation: sc-blink 1.2s steps(1, end) infinite; }
-.sc-meta { font-size: 8px; letter-spacing: .13em; text-transform: uppercase; color: var(--sc-dim); }
+.sc-meta { font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--sc-dim); }
 .sc-faint { color: var(--sc-faint); } .sc-dim { color: var(--sc-dim); } .sc-accent { color: var(--sc-accent); } .sc-error { color: var(--sc-error); } .sc-warn { color: var(--sc-warn); } .sc-ok { color: var(--sc-ok); }
 .sc-num { font-size: 21px; font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .sc-big { font-size: 27px; font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .sc-big.sc-change { animation: sc-change 180ms ease-out; }
-.sc-unit { font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-dim); }
+.sc-unit { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-dim); }
 .sc-pill { width: min(286px, calc(100vw - 16px)); border: 1px solid var(--sc-ink); background: #0b0c06; padding: 8px 10px; }
 .sc-main { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
 .sc-main .sc-num { flex-shrink: 0; }
 .sc-spark { width: 82px; height: 30px; flex: 1 1 82px; min-width: 56px; display: block; }
-.sc-delta { flex-shrink: 0; text-align: right; font-size: 8px; line-height: 1.4; color: var(--sc-dim); letter-spacing: .02em; }
-.sc-delta b { display: block; color: var(--sc-accent); font-size: 10px; font-variant-numeric: tabular-nums; }
-.sc-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 8px; letter-spacing: .05em; color: var(--sc-faint); }
+.sc-delta { flex-shrink: 0; text-align: right; font-size: 9px; line-height: 1.4; color: var(--sc-dim); letter-spacing: .02em; }
+.sc-delta b { display: block; color: var(--sc-accent); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sc-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 9px; letter-spacing: .05em; color: var(--sc-faint); }
 .sc-foot b { color: var(--sc-ink); font-weight: 700; }
 .sc-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .sc-close { border: 1px solid transparent; background: transparent; color: var(--sc-dim); font: inherit; font-size: 11px; line-height: 1; padding: 2px 4px; cursor: pointer; }
@@ -129,26 +130,26 @@ const SCOPE_CSS = `
 .sc-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
 .sc-panel-head-right { display: flex; align-items: center; gap: 8px; }
 .sc-hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
-.sc-pct { text-align: right; font-size: 8px; line-height: 1.5; color: var(--sc-dim); }
+.sc-pct { text-align: right; font-size: 9px; line-height: 1.5; color: var(--sc-dim); }
 .sc-pct b { display: block; font-size: 14px; color: var(--sc-ink); font-variant-numeric: tabular-nums; }
 .sc-meter { margin-top: 8px; }
-.sc-meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--sc-dim); margin-bottom: 4px; }
+.sc-meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--sc-dim); margin-bottom: 4px; }
 .sc-meter-top b { color: var(--sc-ink); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 .sc-segs { display: grid; gap: 2px; height: 9px; }
 .sc-seg { background: var(--sc-line-soft); }
 .sc-seg.on { background: var(--sc-ink); } .sc-seg.on.ok { background: var(--sc-ok); } .sc-seg.on.warn { background: var(--sc-warn); } .sc-seg.on.error { background: var(--sc-error); }
-.sc-meter-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-faint); }
+.sc-meter-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-faint); }
 .sc-eta { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--sc-line); background: var(--sc-panel2); padding: 8px 9px; margin-top: 9px; }
 .sc-eta .v { font-size: 19px; font-weight: 800; line-height: 1.05; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.sc-eta .s { font-size: 8px; color: var(--sc-faint); letter-spacing: .05em; margin-top: 2px; }
-.sc-eta .r { text-align: right; font-size: 8px; line-height: 1.5; color: var(--sc-dim); }
+.sc-eta .s { font-size: 9px; color: var(--sc-faint); letter-spacing: .05em; margin-top: 2px; }
+.sc-eta .r { text-align: right; font-size: 9px; line-height: 1.5; color: var(--sc-dim); }
 .sc-eta .r b { color: var(--sc-accent); font-variant-numeric: tabular-nums; }
 .sc-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
 .sc-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
 .sc-mini { border: 1px solid var(--sc-line-soft); background: var(--sc-panel2); padding: 6px 7px; min-width: 0; }
-.sc-mini .k { font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-faint); }
+.sc-mini .k { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-faint); }
 .sc-mini .v { font-size: 13px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.sc-mini .v small { font-size: 8px; font-weight: 400; color: var(--sc-faint); letter-spacing: .04em; }
+.sc-mini .v small { font-size: 9px; font-weight: 400; color: var(--sc-faint); letter-spacing: .04em; }
 .sc-trace-wrap { position: relative; border: 1px solid var(--sc-line-soft); background: #080904; margin-top: 8px; overflow: hidden; }
 .sc-trace-wrap::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -163,27 +164,27 @@ const SCOPE_CSS = `
   background: linear-gradient(90deg, transparent, var(--sc-accent), transparent); box-shadow: 0 0 8px rgba(255,149,25,.5); opacity: .65;
   animation: sc-scan 900ms linear 1 both;
 }
-.sc-legend { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-faint); }
+.sc-legend { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-faint); }
 .sc-sources { margin-top: 8px; border-top: 1px solid var(--sc-line-soft); padding-top: 7px; }
-.sc-src-row { display: grid; grid-template-columns: 82px 1fr 30px; gap: 7px; align-items: center; font-size: 8px; color: var(--sc-dim); margin-top: 4px; }
+.sc-src-row { display: grid; grid-template-columns: 82px 1fr 30px; gap: 7px; align-items: center; font-size: 9px; color: var(--sc-dim); margin-top: 4px; }
 .sc-src-row .bar { height: 5px; background: var(--sc-line-soft); position: relative; }
 .sc-src-row .bar i { position: absolute; inset: 0 auto 0 0; background: var(--sc-ink); }
 .sc-src-row b { text-align: right; color: var(--sc-ink); font-variant-numeric: tabular-nums; font-weight: 700; }
 .sc-burning { margin-top: 7px; border-top: 1px solid var(--sc-line-soft); padding-top: 6px; }
-.sc-burn-row { display: flex; justify-content: space-between; gap: 8px; font-size: 8px; color: var(--sc-dim); margin-top: 3px; }
+.sc-burn-row { display: flex; justify-content: space-between; gap: 8px; font-size: 9px; color: var(--sc-dim); margin-top: 3px; }
 .sc-burn-row b { color: var(--sc-ink); font-variant-numeric: tabular-nums; }
 .sc-burn-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sc-footbar { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--sc-line-soft); padding-top: 6px; margin-top: 8px; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--sc-faint); }
-.sc-footer-btn { border: 1px solid var(--sc-line); background: transparent; color: var(--sc-ink); font: inherit; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; cursor: pointer; }
+.sc-footbar { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--sc-line-soft); padding-top: 6px; margin-top: 8px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--sc-faint); }
+.sc-footer-btn { border: 1px solid var(--sc-line); background: transparent; color: var(--sc-ink); font: inherit; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; cursor: pointer; }
 .sc-footer-btn:hover { border-color: var(--sc-ink); background: rgba(255,189,69,.1); }
 
 /* Tank */
 .sc-tank { width: 150px; border: 1px solid var(--sc-ink); background: #0b0c06; padding: 10px 11px 9px; }
 .sc-tank-val { display: flex; align-items: baseline; gap: 5px; margin-top: 5px; }
 .sc-tank-val .n { font-size: 22px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-.sc-tank-val .u { font-size: 8px; color: var(--sc-faint); letter-spacing: .06em; }
+.sc-tank-val .u { font-size: 9px; color: var(--sc-faint); letter-spacing: .06em; }
 .sc-tank-segs { display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; height: 6px; margin-top: 7px; }
-.sc-tank-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 8px; letter-spacing: .06em; color: var(--sc-dim); }
+.sc-tank-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 9px; letter-spacing: .06em; color: var(--sc-dim); }
 .sc-tank-foot b { color: var(--sc-accent); font-weight: 700; }
 .sc-tank-foot .eta { color: var(--sc-ink); }
 
@@ -193,24 +194,25 @@ const SCOPE_CSS = `
   display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 9px; letter-spacing: .03em; color: var(--sc-dim);
   overflow: hidden; white-space: nowrap;
 }
-.sc-rail .lbl { font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-faint); }
+.sc-rail .lbl { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-faint); }
 .sc-rail b { color: var(--sc-ink); font-variant-numeric: tabular-nums; font-weight: 700; }
 .sc-rail-segs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 6px; width: 84px; flex-shrink: 0; }
 .sc-rail .sep { width: 1px; height: 14px; background: var(--sc-line); margin: 0 2px; flex-shrink: 0; }
-.sc-rail .right { margin-left: auto; font-size: 8px; letter-spacing: .08em; color: var(--sc-faint); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
+.sc-rail .right { margin-left: auto; font-size: 9px; letter-spacing: .08em; color: var(--sc-faint); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
+.sc-rail.sc-state-extra .right { color: var(--sc-accent); }
 .sc-rail.sc-state-critical .right { color: var(--sc-error); }
 .sc-rail.sc-state-warn .right { color: var(--sc-warn); }
 .sc-stage { position: relative; overflow: hidden; border: 1px solid var(--sc-line); background: radial-gradient(360px 180px at 50% 30%, rgba(255,189,69,.055), transparent 70%), var(--sc-bg); padding: 18px 14px; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: center; }
 .sc-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,189,69,.035) 0 1px, transparent 1px 3px); mix-blend-mode: screen; }
 .sc-stage-col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 7px; align-items: flex-start; min-width: 0; }
-.sc-stage-label { font-size: 8px; letter-spacing: .16em; text-transform: uppercase; color: var(--sc-faint); }
-.sc-opt { border: 1px solid var(--sc-line); background: transparent; color: var(--sc-dim); font: inherit; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; cursor: pointer; }
+.sc-stage-label { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--sc-faint); }
+.sc-opt { border: 1px solid var(--sc-line); background: transparent; color: var(--sc-dim); font: inherit; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; cursor: pointer; }
 .sc-opt:hover { border-color: var(--sc-ink); color: var(--sc-ink); }
 .sc-opt.on { border-color: var(--sc-ink); color: var(--sc-ink); background: rgba(255,189,69,.1); }
 .sc-setting-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--sc-line-soft); padding: 8px 0; }
 .sc-setting-row:last-child { border-bottom: 0; }
-.sc-setting-label { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-dim); }
-.sc-setting-desc { font-size: 10px; color: var(--sc-faint); margin-top: 2px; line-height: 1.45; }
+.sc-setting-label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-dim); }
+.sc-setting-desc { font-size: 11px; color: var(--sc-faint); margin-top: 2px; line-height: 1.45; }
 .sc-setting-actions { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
 
 @keyframes sc-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
@@ -228,7 +230,7 @@ const SCOPE_CSS = `
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-pulse, .sc-blink, .sc-trace-line, .sc-trace-proj, .sc-scan, .sc-change,
-  .sc-state-critical.sc-card, .sc-state-critical.sc-rail, .sc-panel.sc-state-critical { animation: none !important; }
+  .sc-state-critical.sc-card, .sc-state-critical.sc-pill, .sc-state-critical.sc-tank, .sc-state-critical.sc-rail, .sc-panel.sc-state-critical { animation: none !important; }
   .sc-trace-line { stroke-dashoffset: 0; }
   .sc-wrap.sc-faded { transition: none; }
 }
@@ -335,6 +337,8 @@ function useLiveThreads() {
 
 interface Derived {
   level: ScopeLevel;
+  extraMode: boolean;
+  stateClass: string;
   etaHoursLive: number | null;
   etaText: string;
   etaAtText: string;
@@ -360,9 +364,17 @@ function derive(snapshot: ScopeSnapshot, config: ScopeConfig, now: number, live:
     ? `${String(new Date(snapshot.etaAt).getHours()).padStart(2, "0")}:${String(new Date(snapshot.etaAt).getMinutes()).padStart(2, "0")}`
     : "—";
   const ledColor = level === "critical" ? UI.error : level === "warn" ? UI.warn : level === "ok" ? UI.ok : UI.dim;
+  const extraMode =
+    snapshot.planRemaining !== null &&
+    snapshot.planRemaining <= 0 &&
+    snapshot.extraCredits !== null &&
+    snapshot.extraCredits > 0;
+  const stateClass = level === "ok" && extraMode ? "sc-state-extra" : `sc-state-${level}`;
   const threadActive = live.total > 0 ? live.active : snapshot.running;
   return {
     level,
+    extraMode,
+    stateClass,
     etaHoursLive,
     etaText,
     etaAtText: formatEtaAt(snapshot.etaAt),
@@ -692,7 +704,7 @@ function ScopePanel({
 }) {
   const d = derive(snapshot, config, now, live);
   const hero = scopeHero(snapshot);
-  const stateClass = `sc-state-${d.level}`;
+  const stateClass = d.stateClass;
   return (
     <PanelFrame title="CREDIT SCOPE // LIVE" stateClass={stateClass} level={d.level} snapshot={snapshot} onClose={onClose} onOpenStudio={onOpenStudio}>
       <div className="sc-hero-row">
@@ -787,7 +799,7 @@ function ScopePill({
 }) {
   const d = derive(snapshot, config, now, live);
   return (
-    <button type="button" className={`sc-widget sc-pill sc-state-${d.level}`} {...buttonProps}>
+    <button type="button" className={`sc-widget sc-pill ${d.stateClass}`} {...buttonProps}>
       <div className="sc-top">
         <span className="sc-title">CREDIT SCOPE</span>
         <span className="sc-live">
@@ -809,7 +821,7 @@ function ScopePill({
         <span>
           {snapshot.etaAt !== null ? <>zero ≈ <b>{d.etaHM}</b> · {formatEtaAt(snapshot.etaAt).split(" · ")[1]}</> : "zero non stimato"}
         </span>
-        <span>clic per traccia</span>
+        <span>clic per aprire</span>
       </div>
     </button>
   );
@@ -832,7 +844,7 @@ function TankTile({
   const hero = scopeHero(snapshot);
   const pct = hero.pct;
   return (
-    <button type="button" className={`sc-widget sc-tank sc-state-${d.level}`} {...buttonProps}>
+    <button type="button" className={`sc-widget sc-tank ${d.stateClass}`} {...buttonProps}>
       <div className="sc-top">
         <span className="sc-title">{pct !== null && snapshot.planRemaining !== null && snapshot.planRemaining <= 0 ? "EXTRA" : "CREDITI"}</span>
         <span className={`sc-led sc-${d.level} ${snapshot.trend === "burning" && d.level !== "critical" ? "sc-pulse" : ""}`} />
@@ -867,7 +879,7 @@ function TankPanel({
 }) {
   const d = derive(snapshot, config, now, live);
   const hero = scopeHero(snapshot);
-  const stateClass = `sc-state-${d.level}`;
+  const stateClass = d.stateClass;
   return (
     <PanelFrame title="SERBATOIO // CREDITI" stateClass={stateClass} level={d.level} snapshot={snapshot} onClose={onClose} onOpenStudio={onOpenStudio} className="sc-panel-tank">
       <div className="sc-hero-row">
@@ -943,7 +955,7 @@ function SentinelRail({
   const hero = scopeHero(snapshot);
   const useExtra = snapshot.planRemaining !== null && snapshot.planRemaining <= 0 && snapshot.extraCredits !== null;
   return (
-    <button type="button" className={`sc-widget sc-rail sc-state-${d.level}`} {...buttonProps}>
+    <button type="button" className={`sc-widget sc-rail ${d.stateClass}`} {...buttonProps}>
       <span className={`sc-led sc-${d.level} ${snapshot.trend === "burning" && d.level !== "critical" ? "sc-pulse" : ""} ${d.level === "critical" ? "sc-blink" : ""}`} />
       <span className="lbl">{useExtra ? "EXTRA" : "DISP"}</span>
       <b>{formatInt(hero.value)}</b>
@@ -974,7 +986,7 @@ function SentinelPopover({
 }) {
   const d = derive(snapshot, config, now, live);
   const hero = scopeHero(snapshot);
-  const stateClass = `sc-state-${d.level}`;
+  const stateClass = d.stateClass;
   return (
     <PanelFrame title="SENTINELLA // CREDITI" stateClass={stateClass} level={d.level} snapshot={snapshot} onClose={onClose} onOpenStudio={onOpenStudio} className="sc-panel-sentinel">
       <div className="sc-hero-row">
@@ -1432,8 +1444,8 @@ function ScopePage() {
                 </div>
                 <div className="sc-setting-row">
                   <div>
-                    <div className="sc-setting-label">Sentinella · aggancio e fantasma</div>
-                    <div className="sc-setting-desc">Alto o basso si aggancia al bordo; Libero si trascina come le altre skin. Dopo N secondi senza hover scende al 55%.</div>
+                    <div className="sc-setting-label">Sentinella · aggancio</div>
+                    <div className="sc-setting-desc">Solo per la skin Sentinella: Libero si trascina come le altre skin; Alto o Basso la agganciano al bordo di Cloudroom.</div>
                   </div>
                   <div className="sc-setting-actions">
                     {DOCK_IDS.map((dock) => (
@@ -1441,9 +1453,17 @@ function ScopePage() {
                         {DOCK_LABELS[dock]}
                       </button>
                     ))}
+                  </div>
+                </div>
+                <div className="sc-setting-row">
+                  <div>
+                    <div className="sc-setting-label">Sentinella · fantasma</div>
+                    <div className="sc-setting-desc">Dopo N secondi senza hover la striscia scende al 55% di opacità. Mai = resta sempre piena.</div>
+                  </div>
+                  <div className="sc-setting-actions">
                     {[0, 5, 10, 20, 30].map((seconds) => (
                       <button key={seconds} type="button" className={`sc-opt${config.ghostSeconds === seconds ? " on" : ""}`} onClick={() => void apply({ ghostSeconds: seconds })}>
-                        {seconds === 0 ? "ghost off" : `${seconds}s`}
+                        {seconds === 0 ? "Mai" : `${seconds}s`}
                       </button>
                     ))}
                   </div>
