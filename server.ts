@@ -19,6 +19,7 @@ import {
 export const configSchema = z.object({
   enabled: z.boolean(),
   showOnMobile: z.boolean(),
+  compactPanel: z.boolean(),
   skin: z.enum(SKIN_IDS),
   dock: z.enum(DOCK_IDS),
   ghostSeconds: z.number().int().min(0).max(300),
@@ -30,6 +31,7 @@ export type ScopeConfig = z.infer<typeof configSchema>;
 const configPatchSchema = z.object({
   enabled: z.boolean().optional(),
   showOnMobile: z.boolean().optional(),
+  compactPanel: z.boolean().optional(),
   skin: z.enum(SKIN_IDS).optional(),
   dock: z.enum(DOCK_IDS).optional(),
   ghostSeconds: z.number().int().min(0).max(300).optional(),
@@ -113,6 +115,7 @@ const MAX_SAMPLES = 1500;
 type RawValues = {
   enabled?: unknown;
   showOnMobile?: unknown;
+  compactPanel?: unknown;
   skin?: unknown;
   dock?: unknown;
   ghostSeconds?: unknown;
@@ -138,6 +141,7 @@ function configFromValues(values: RawValues): ScopeConfig {
   return {
     enabled: values.enabled !== false,
     showOnMobile: values.showOnMobile !== false,
+    compactPanel: values.compactPanel !== false,
     skin: normalizeSkin(values.skin),
     dock,
     ghostSeconds: ghostRaw !== null ? clamp(Math.round(ghostRaw), 0, 300) : 10,
@@ -203,6 +207,12 @@ export default async function plugin(room: RoomPluginApi) {
       type: "boolean",
       label: "Mostra sul telefono",
       description: "Mostra l'overlay anche su schermi stretti o touch.",
+      default: true,
+    },
+    compactPanel: {
+      type: "boolean",
+      label: "Pannello compatto",
+      description: "All'apertura nasconde sorgenti e thread caldi; si mostrano con il toggle Dettagli nel pannello.",
       default: true,
     },
     skin: {

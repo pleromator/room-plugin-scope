@@ -5,7 +5,7 @@ Overlay crediti sempre in sovraimpressione per Cloudroom, in stile **Ambra CRT**
 ## Cosa mostra
 
 - **Pillola compatta (skin Scope, predefinita)**: crediti disponibili, sparkline della traccia, burn orario, ETA di esaurimento e orario stimato di zero. Clicca per aprire il pannello oscilloscopio.
-- **Pannello Scope**: numero grande, traccia degli ultimi campioni con proiezione tratteggiata fino a zero, griglia ORA/BURN, MEDIA 7G, FINESTRA, piano usato, extra, reset, sorgenti degli ultimi 7 giorni e thread caldi.
+- **Pannello Scope**: numero grande, traccia degli ultimi campioni con proiezione tratteggiata fino a zero, griglia ORA/BURN, MEDIA 7G, FINESTRA, piano usato, extra e reset. Con **Pannello compatto** attivo (default) sorgenti e thread caldi stanno dietro il toggle **Dettagli**; si possono mostrare sempre spegnendolo nello studio.
 - **Skin Serbatoio**: tassello compatto e pannello con il serbatoio extra a 15 tacche, ETA, burn, media 7g, thread attivi, prossimo reset e storico crediti.
 - **Skin Sentinella**: striscia da 30px agganciabile in alto o in basso, con modalità fantasma dopo N secondi. Clicca per il popover con i dettagli; su desktop resta sopra le altre finestre.
 - **Stati**: LED verde (ok), ambra (sotto la soglia di attenzione), rosso lampeggiante (sotto la soglia critica o crediti esauriti).

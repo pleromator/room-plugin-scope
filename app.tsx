@@ -178,6 +178,14 @@ const SCOPE_CSS = `
 .sc-footbar { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--sc-line-soft); padding-top: 6px; margin-top: 8px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--sc-faint); }
 .sc-footer-btn { border: 1px solid var(--sc-line); background: transparent; color: var(--sc-ink); font: inherit; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; cursor: pointer; }
 .sc-footer-btn:hover { border-color: var(--sc-ink); background: rgba(255,189,69,.1); }
+.sc-details-toggle {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border: 1px solid var(--sc-line-soft); background: var(--sc-panel2); color: var(--sc-dim);
+  font: inherit; font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 6px 7px; margin-top: 8px; cursor: pointer;
+}
+.sc-details-toggle:hover { border-color: var(--sc-accent); color: var(--sc-ink); }
+.sc-details-toggle b { color: var(--sc-accent); font-size: 11px; line-height: 1; }
 
 /* Tank */
 .sc-tank { width: 150px; border: 1px solid var(--sc-ink); background: #0b0c06; padding: 10px 11px 9px; }
@@ -706,6 +714,11 @@ function ScopePanel({
   const d = derive(snapshot, config, now, live);
   const hero = scopeHero(snapshot);
   const stateClass = d.stateClass;
+  const [detailsOpen, setDetailsOpen] = useState(!config.compactPanel);
+  useEffect(() => {
+    setDetailsOpen(!config.compactPanel);
+  }, [config.compactPanel]);
+  const hasDetails = snapshot.sources.length > 0 || snapshot.burning.length > 0;
   return (
     <PanelFrame title="CREDIT SCOPE // LIVE" stateClass={stateClass} level={d.level} snapshot={snapshot} onClose={onClose} onOpenStudio={onOpenStudio}>
       <div className="sc-hero-row">
@@ -775,8 +788,25 @@ function ScopePanel({
           <SegMeter percent={snapshot.extraRemainingPercent} tone={extraTone(snapshot.extraRemainingPercent)} />
         </div>
       ) : null}
-      <SourcesBlock snapshot={snapshot} />
-      <BurningBlock snapshot={snapshot} live={live} />
+      {hasDetails ? (
+        <>
+          <button
+            type="button"
+            className="sc-details-toggle"
+            aria-expanded={detailsOpen}
+            onClick={() => setDetailsOpen((value) => !value)}
+          >
+            <span>Dettagli · sorgenti e thread caldi</span>
+            <b>{detailsOpen ? "−" : "+"}</b>
+          </button>
+          {detailsOpen ? (
+            <>
+              <SourcesBlock snapshot={snapshot} />
+              <BurningBlock snapshot={snapshot} live={live} />
+            </>
+          ) : null}
+        </>
+      ) : null}
       <div className="sc-footbar">
         <span>{d.threadActive ?? "—"} thread attivi · {d.threadWaiting} in attesa</span>
         <span>{onClose ? "Esc chiude" : "anteprima"}</span>
@@ -1440,6 +1470,17 @@ function ScopePage() {
                     </button>
                     <button type="button" className={`sc-opt${config.showOnMobile ? " on" : ""}`} onClick={() => void apply({ showOnMobile: !config.showOnMobile })}>
                       {config.showOnMobile ? "Su telefono" : "No telefono"}
+                    </button>
+                  </div>
+                </div>
+                <div className="sc-setting-row">
+                  <div>
+                    <div className="sc-setting-label">Pannello compatto</div>
+                    <div className="sc-setting-desc">All'apertura nasconde sorgenti e thread caldi; si mostrano con il toggle Dettagli nel pannello.</div>
+                  </div>
+                  <div className="sc-setting-actions">
+                    <button type="button" className={`sc-opt${config.compactPanel ? " on" : ""}`} onClick={() => void apply({ compactPanel: !config.compactPanel })}>
+                      {config.compactPanel ? "Attivo" : "Spento"}
                     </button>
                   </div>
                 </div>
