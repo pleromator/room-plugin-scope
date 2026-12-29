@@ -1,0 +1,32 @@
+{
+  "name": "room-plugin-scope",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "room": ">=225.0",
+    "roomPluginSdk": ">=0.6.67"
+  },
+  "room": {
+    "name": "Credit Scope",
+    "description": "Overlay crediti in stile Ambra CRT: disponibili, burn orario, ETA di esaurimento, reset del piano e sorgenti. Skin Scope, Tank e Sentinella.",
+    "branding": {
+      "icon": "Activity"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@cloudroom-dev/plugin-sdk": "0.6.67",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
