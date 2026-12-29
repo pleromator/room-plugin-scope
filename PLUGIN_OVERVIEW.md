@@ -18,7 +18,7 @@ Credit Scope è il plugin Cloudroom che tiene i crediti sempre in vista: un over
 - **Realtime** `scope:snapshot` e `scope:config`.
 - **Background service** `scope-sampler`: primo tick dopo 600 ms, poi ogni 15 s; pubblica lo snapshot aggiornato.
 - **Storage KV** `samples_v1` (max 1500 campioni, retention 6h, intervallo minimo 15s tra campioni) e `extra_total_ref` (riferimento per il totale extra quando l'API non lo riporta più a piano esaurito).
-- **CLI** `room-cli scope status [--json]`, `skin`, `dock`, `ghost`, `on`, `off`.
+- **CLI** `room-cli scope status [--json]`, `skin`, `dock`, `ghost`, `lock`, `on`, `off`.
 
 ## Flusso dati
 

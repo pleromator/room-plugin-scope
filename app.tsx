@@ -1185,9 +1185,15 @@ function ScopeOverlay() {
   if (mobile && !config.showOnMobile) return null;
 
   const d = derive(snapshot, config, now, live);
+  const locked = config.lockPosition;
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (event.button !== 0 || open || docked) return;
+    if (event.button !== 0) return;
+    if (locked) {
+      draggedRef.current = false;
+      return;
+    }
+    if (open || docked) return;
     const current = position ?? { right: 18, bottom: 18 };
     dragRef.current = {
       pointerId: event.pointerId,
@@ -1237,7 +1243,8 @@ function ScopeOverlay() {
     onPointerUp: handlePointerEnd,
     onPointerCancel: handlePointerEnd,
     onClick: handleActivate,
-    title: "Credit Scope — trascina o clicca per aprire",
+    style: locked ? { cursor: "default" } : undefined,
+    title: locked ? "Credit Scope — posizione bloccata, clic per aprire" : "Credit Scope — trascina o clicca per aprire",
     "aria-label": `Credit Scope: ${formatInt(snapshot.available)} crediti disponibili, ${d.etaText}`,
   };
 
@@ -1539,9 +1546,12 @@ function ScopePage() {
                 <div className="sc-setting-row">
                   <div>
                     <div className="sc-setting-label">Posizione</div>
-                    <div className="sc-setting-desc">Riporta l'overlay nell'angolo predefinito.</div>
+                    <div className="sc-setting-desc">Blocca lo spostamento dell'overlay oppure riportalo nell'angolo predefinito.</div>
                   </div>
                   <div className="sc-setting-actions">
+                    <button type="button" className={`sc-opt${config.lockPosition ? " on" : ""}`} onClick={() => void apply({ lockPosition: !config.lockPosition })}>
+                      {config.lockPosition ? "Bloccata" : "Blocca posizione"}
+                    </button>
                     <TermButton onClick={resetPosition}>Reimposta posizione</TermButton>
                   </div>
                 </div>

@@ -20,6 +20,7 @@ export const configSchema = z.object({
   enabled: z.boolean(),
   showOnMobile: z.boolean(),
   compactPanel: z.boolean(),
+  lockPosition: z.boolean(),
   skin: z.enum(SKIN_IDS),
   dock: z.enum(DOCK_IDS),
   ghostSeconds: z.number().int().min(0).max(300),
@@ -32,6 +33,7 @@ const configPatchSchema = z.object({
   enabled: z.boolean().optional(),
   showOnMobile: z.boolean().optional(),
   compactPanel: z.boolean().optional(),
+  lockPosition: z.boolean().optional(),
   skin: z.enum(SKIN_IDS).optional(),
   dock: z.enum(DOCK_IDS).optional(),
   ghostSeconds: z.number().int().min(0).max(300).optional(),
@@ -116,6 +118,7 @@ type RawValues = {
   enabled?: unknown;
   showOnMobile?: unknown;
   compactPanel?: unknown;
+  lockPosition?: unknown;
   skin?: unknown;
   dock?: unknown;
   ghostSeconds?: unknown;
@@ -142,6 +145,7 @@ function configFromValues(values: RawValues): ScopeConfig {
     enabled: values.enabled !== false,
     showOnMobile: values.showOnMobile !== false,
     compactPanel: values.compactPanel !== false,
+    lockPosition: values.lockPosition === true,
     skin: normalizeSkin(values.skin),
     dock,
     ghostSeconds: ghostRaw !== null ? clamp(Math.round(ghostRaw), 0, 300) : 10,
@@ -214,6 +218,12 @@ export default async function plugin(room: RoomPluginApi) {
       label: "Pannello compatto",
       description: "All'apertura nasconde sorgenti e thread caldi; si mostrano con il toggle Dettagli nel pannello.",
       default: true,
+    },
+    lockPosition: {
+      type: "boolean",
+      label: "Blocca posizione",
+      description: "Impedisce di trascinare l'overlay.",
+      default: false,
     },
     skin: {
       type: "select",
@@ -488,6 +498,7 @@ export default async function plugin(room: RoomPluginApi) {
     "  room-cli scope skin [scope|tank|sentinel]",
     "  room-cli scope dock [free|top|bottom]",
     "  room-cli scope ghost [secondi]",
+    "  room-cli scope lock [on|off]",
     "  room-cli scope on|off",
     "",
     "Status: disponibili, piano, extra, burn orario, ETA di esaurimento, reset, sorgenti e thread caldi.",
@@ -501,6 +512,7 @@ export default async function plugin(room: RoomPluginApi) {
       { name: "skin", summary: "Leggi o imposta la skin dell'overlay", usage: "room-cli scope skin [scope|tank|sentinel]" },
       { name: "dock", summary: "Leggi o imposta l'aggancio della Sentinella", usage: "room-cli scope dock [free|top|bottom]" },
       { name: "ghost", summary: "Leggi o imposta la modalità fantasma della Sentinella", usage: "room-cli scope ghost [secondi]" },
+      { name: "lock", summary: "Leggi o imposta il blocco posizione dell'overlay", usage: "room-cli scope lock [on|off]" },
       { name: "on", summary: "Accendi l'overlay", usage: "room-cli scope on" },
       { name: "off", summary: "Spegni l'overlay", usage: "room-cli scope off" },
     ],
@@ -559,6 +571,18 @@ export default async function plugin(room: RoomPluginApi) {
           const config = await applyConfig({ ghostSeconds: clamp(Math.round(parsed), 0, 300) });
           room.realtime.publish(CONFIG_CHANNEL, config);
           return ok(config, `ghost: ${config.ghostSeconds}s`);
+        }
+        if (subcommand === "lock") {
+          if (rest.length === 0) {
+            const config = await getConfig();
+            return ok(config, `posizione: ${config.lockPosition ? "bloccata" : "libera"}`);
+          }
+          const raw = (rest[0] ?? "").toLowerCase();
+          if (!["on", "off", "true", "false", "1", "0"].includes(raw)) return fail("Uso: room-cli scope lock [on|off]");
+          const locked = raw === "on" || raw === "true" || raw === "1";
+          const config = await applyConfig({ lockPosition: locked });
+          room.realtime.publish(CONFIG_CHANNEL, config);
+          return ok(config, `posizione ${locked ? "bloccata" : "sbloccata"}`);
         }
         if (subcommand === "on" || subcommand === "off") {
           const config = await applyConfig({ enabled: subcommand === "on" });
