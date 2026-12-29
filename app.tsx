@@ -719,6 +719,14 @@ function ScopePanel({
     setDetailsOpen(!config.compactPanel);
   }, [config.compactPanel]);
   const hasDetails = snapshot.sources.length > 0 || snapshot.burning.length > 0;
+  const detailParts: string[] = [];
+  if (snapshot.sources.length > 0) {
+    detailParts.push(`${snapshot.sources.length} ${snapshot.sources.length === 1 ? "sorgente" : "sorgenti"}`);
+  }
+  if (snapshot.burning.length > 0) {
+    detailParts.push(`${snapshot.burning.length} ${snapshot.burning.length === 1 ? "thread caldo" : "thread caldi"}`);
+  }
+  const detailsLabel = `Dettagli · ${detailParts.join(" · ")}`;
   return (
     <PanelFrame title="CREDIT SCOPE // LIVE" stateClass={stateClass} level={d.level} snapshot={snapshot} onClose={onClose} onOpenStudio={onOpenStudio}>
       <div className="sc-hero-row">
@@ -796,7 +804,7 @@ function ScopePanel({
             aria-expanded={detailsOpen}
             onClick={() => setDetailsOpen((value) => !value)}
           >
-            <span>Dettagli · sorgenti e thread caldi</span>
+            <span>{detailsLabel}</span>
             <b>{detailsOpen ? "−" : "+"}</b>
           </button>
           {detailsOpen ? (
