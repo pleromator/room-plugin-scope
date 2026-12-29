@@ -47,3 +47,4 @@ Richiede Cloudroom con SDK plugin `>= 0.6.67`.
 - La Sentinella agganciata in alto/basso si centra sul bordo; in modalità Libero si trascina come le altre.
 - L'overlay è mostrato anche su schermi touch di default: si può spegnere con **Mostra sul telefono** nello studio.
 - Rispetta `prefers-reduced-motion`: niente lampeggi, sweep o animazioni di tratto.
+- I toast nativi di Cloudroom `Restored`/`Archived` vengono nascosti mentre l'overlay è attivo, così non lo coprono.

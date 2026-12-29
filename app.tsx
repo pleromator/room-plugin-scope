@@ -64,6 +64,7 @@ import {
   useBootOnce,
 } from "./shared/ui";
 import { isMobileDevice } from "./shared/viewport";
+import { hideThreadToasts } from "./shared/toast";
 
 const SCOPE_CSS = `
 .sc-ui, .sc-ui * { box-sizing: border-box; }
@@ -1099,6 +1100,8 @@ function ScopeOverlay() {
   const rootRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const draggedRef = useRef(false);
+
+  useEffect(() => hideThreadToasts(), []);
 
   const positionKey = `scope-position-${pluginId}`;
   const clampPosition = useCallback((right: number, bottom: number) => {

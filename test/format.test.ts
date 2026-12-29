@@ -23,6 +23,7 @@ import {
   type ScopeSample,
   type ScopeSnapshot,
 } from "../shared/format.ts";
+import { isThreadToastTitle } from "../shared/toast.ts";
 
 function sample(at: number, credits: number | null, extra: number | null = 0, limit: number | null = 1000): ScopeSample {
   return { at, credits, creditsLimit: limit, extraCredits: extra };
@@ -242,4 +243,10 @@ test("formatReport includes the key credit fields", () => {
   assert.match(exhausted, /crediti esauriti/);
   assert.match(exhausted, /WARNING \(1\)/);
   assert.match(exhausted, /Stato Cloud: timeout/);
+});
+
+test("thread restore and archive toasts are the only hidden ones", () => {
+  assert.equal(isThreadToastTitle("Restored"), true);
+  assert.equal(isThreadToastTitle("Archived"), true);
+  assert.equal(isThreadToastTitle("Credit Scope updated"), false);
 });
