@@ -2,6 +2,8 @@
 const HIDDEN_TITLES = new Set(["Restored", "Archived"]);
 const STYLE_ID = "cloudroom-thread-toast-hide";
 const HIDDEN_ATTR = "data-thread-toast-hidden";
+// Cloudroom's toasts use Sonner custom JSX, so the title is this test id rather than [data-title].
+const TITLE_SELECTOR = '[data-testid="app-toast-title"], [data-title]';
 
 export function isThreadToastTitle(title: string): boolean {
   return HIDDEN_TITLES.has(title.trim());
@@ -18,7 +20,7 @@ export function hideThreadToasts(): () => void {
 
   const scan = () => {
     for (const toast of document.querySelectorAll("[data-sonner-toast]")) {
-      const title = toast.querySelector("[data-title]")?.textContent ?? "";
+      const title = toast.querySelector(TITLE_SELECTOR)?.textContent ?? "";
       if (isThreadToastTitle(title)) toast.setAttribute(HIDDEN_ATTR, "true");
       else toast.removeAttribute(HIDDEN_ATTR);
     }

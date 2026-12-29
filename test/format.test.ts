@@ -23,7 +23,7 @@ import {
   type ScopeSample,
   type ScopeSnapshot,
 } from "../shared/format.ts";
-import { isThreadToastTitle } from "../shared/toast.ts";
+import { hideThreadToasts, isThreadToastTitle } from "../shared/toast.ts";
 
 function sample(at: number, credits: number | null, extra: number | null = 0, limit: number | null = 1000): ScopeSample {
   return { at, credits, creditsLimit: limit, extraCredits: extra };
@@ -250,3 +250,43 @@ test("thread restore and archive toasts are the only hidden ones", () => {
   assert.equal(isThreadToastTitle("Archived"), true);
   assert.equal(isThreadToastTitle("Credit Scope updated"), false);
 });
+test("hideThreadToasts hides Cloudroom's compact custom-JSX toast by test id", () => {
+  const makeToast = (title: string | null) => {
+    const attrs = new Map<string, string>();
+    return {
+      attrs,
+      querySelector(selector: string) {
+        return title !== null && selector.includes('data-testid="app-toast-title"') ? { textContent: title } : null;
+      },
+      setAttribute(name: string, value: string) { attrs.set(name, value); },
+      removeAttribute(name: string) { attrs.delete(name); },
+      getAttribute(name: string) { return attrs.get(name) ?? null; },
+    };
+  };
+  const archived = makeToast("Restored");
+  const updated = makeToast("Cloudroom is up to date");
+  const style = { id: "", textContent: "" };
+  const doc = {
+    head: { appendChild() {} },
+    getElementById(id: string) { return style.id === id ? style : null; },
+    createElement() { return style; },
+    querySelectorAll() { return [archived, updated]; },
+    body: {},
+    documentElement: {},
+  };
+  const previousDocument = globalThis.document;
+  const previousObserver = globalThis.MutationObserver;
+  globalThis.document = doc as unknown as Document;
+  globalThis.MutationObserver = class { observe() {} disconnect() {} } as unknown as typeof MutationObserver;
+  try {
+    const cleanup = hideThreadToasts();
+    assert.equal(archived.getAttribute("data-thread-toast-hidden"), "true");
+    assert.equal(updated.getAttribute("data-thread-toast-hidden"), null);
+    assert.match(style.textContent, /display: none !important/);
+    cleanup();
+  } finally {
+    globalThis.document = previousDocument;
+    globalThis.MutationObserver = previousObserver;
+  }
+});
+
